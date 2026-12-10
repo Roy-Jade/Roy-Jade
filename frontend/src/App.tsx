@@ -1,33 +1,52 @@
-import {Routes, Route } from 'react-router';
+import type { ReactElement } from 'react';
+import { Routes, Route } from 'react-router';
 import Home from './functions/core/pages/Home/Home';
 import Header from './functions/core/components/Header';
 import Footer from './functions/core/components/Footer';
 import Contact from './functions/core/pages/Contact/Contact';
 import Legal from './functions/core/pages/Legal/Legal';
 import NotFound from './functions/core/pages/NotFound/NotFound';
+import ComingSoon from './functions/core/pages/ComingSoon/ComingSoon';
 import Portfolio from './functions/portfolio/pages/Portfolio/Portfolio';
 import CV from './functions/cv/pages/CV/CV';
 import Login from './functions/admin/pages/Login/Login';
 import { useTrackLastVisitedPath } from './functions/core/hooks/useTrackLastVisitedPath';
+import { isStaticSite } from './config/env';
+
+interface AppRoute {
+    path: string;
+    element: ReactElement;
+    isBackendRequired?: true;
+}
+
+const routes: AppRoute[] = [
+    { path: '/', element: <Home/> },
+    { path: '/cv', element: <CV/>, isBackendRequired: true },
+    { path: '/portfolio', element: <Portfolio/> },
+    { path: '/login', element: <Login/>, isBackendRequired: true },
+    { path: '/legal', element: <Legal/> },
+    { path: '/contact', element: <Contact/> },
+    { path: '*', element: <NotFound/> },
+];
 
 export default function App() {
-  useTrackLastVisitedPath();
+    useTrackLastVisitedPath();
 
-  return (
-    <>
-      <Header/>
-      <main id='main-content'>
-        <Routes>
-          <Route path='/' element={<Home/>}/>
-          <Route path='/cv' element={<CV/>}/>
-          <Route path='/portfolio' element={<Portfolio/>}/>
-          <Route path='/login' element={<Login/>}/>
-          <Route path='/legal' element={<Legal/>}/>
-          <Route path='/contact' element={<Contact/>}/>
-          <Route path='*' element={<NotFound/>}/>
-        </Routes>
-      </main>
-      <Footer/>
-    </>
-  )
+    return (
+        <>
+            <Header/>
+            <main id='main-content'>
+                <Routes>
+                    {routes.map(({ path, element, isBackendRequired }) => (
+                        <Route
+                            key={path}
+                            path={path}
+                            element={isBackendRequired && isStaticSite ? <ComingSoon/> : element}
+                        />
+                    ))}
+                </Routes>
+            </main>
+            <Footer/>
+        </>
+    )
 }

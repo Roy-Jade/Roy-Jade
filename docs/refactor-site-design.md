@@ -75,11 +75,12 @@ Pas de formulaire ni d'envoi d'e-mail : chantier reporté à l'obtention d'un no
 - **Mobile, dézoom** : impossible de descendre sous la taille normale de la feuille pour la voir en entier (`react-zoom-pan-pinch`, `minScale` par défaut = 1). Piste : `minScale` (voire `initialScale` sur mobile) = largeur de la fenêtre / largeur de la feuille ; à ce zoom, les boutons d'action passent sous 24 px et sont désactivés au doigt, ce qui est cohérent.
 - **Feuille décalée après zoom** (sporadique, desktop et mobile) : après un zoom au pavé tactile et un déplacement, la feuille reste décalée, son haut inaccessible, les côtés corrects. Faire glisser la feuille ou recharger la page corrige (les filtres sont dans l'URL, rien n'est perdu). Pas de marche à suivre pour reproduire ; cause probable côté librairie (recalcul des limites au déplacement). Laissé en l'état.
 - **Logique tactile des boutons d'action** : testée seulement en mode appareil de Firefox, à revérifier sur un vrai téléphone une fois le site en ligne.
+- **Texte du corps du CV sur le footer de la feuille** : le texte des expériences/formations déborde sur la bande bleue du footer de la feuille au lieu d'être masqué. Piste : `overflow: hidden` (ou `clip`) sur le conteneur du corps, à vérifier dans les trois moteurs et à l'impression. Noté le 2026-12-10, hors périmètre de la branche `static-build`.
 
 ## Pistes notées
 
 - Ajouter le profil Malt à `socialLinks` (avec `showsRealName: true`).
-- `useIdentityData` est rangé dans `cv/hooks/` mais sert aussi `core` (page Contact) : un dossier partagé serait plus logique. Le footer du site refait sa propre `useQuery` au lieu de l'utiliser.
+- ~~`useIdentityData` rangé dans `cv/hooks/` alors qu'il sert `core`, footer qui refait sa propre `useQuery`~~ : résolu sur la branche `static-build` (hook déplacé dans `core/hooks/`, toutes les `useQuery` dupliquées remplacées par les hooks existants).
 - La correction du logo GitHub (`filter: invert(1)`) est dupliquée entre `Footer.scss` et `Contact.scss`.
 - Variante `tech` du composant `Tag` : couleurs codées en dur, prévue pour le Portfolio, à reprendre avec lui.
 - Animation de la molécule de la 404 (tracé progressif en `stroke-dasharray`) : non faite, le support de `pathLength` sur `<line>` restant à vérifier dans les trois moteurs.
