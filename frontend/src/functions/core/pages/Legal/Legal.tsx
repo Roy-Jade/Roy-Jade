@@ -3,10 +3,10 @@ import { useIdentityData } from '../../hooks/useIdentityData';
 
 const SOURCE_CODE_URL = 'https://github.com/Roy-Jade/Roy-Jade';
 
-// TODO : à compléter une fois l'hébergeur choisi (mention obligatoire).
+// TODO : téléphone à vérifier sur une source officielle OVHcloud avant publication.
 const HOST = {
-    name: 'Hébergeur à définir',
-    address: 'Adresse à définir',
+    name: 'OVH SAS',
+    address: '2 rue Kellermann, 59100 Roubaix, France',
     telephone: 'Téléphone à définir',
 };
 

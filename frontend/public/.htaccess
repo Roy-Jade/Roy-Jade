@@ -1,0 +1,6 @@
+# Routes de l'application (React Router) : toute URL qui ne correspond pas à un fichier ou dossier
+# réel est servie par index.html, qui affiche la bonne page (ou la 404 de l'application).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
