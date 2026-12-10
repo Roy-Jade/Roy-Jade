@@ -1,5 +1,5 @@
 import './Contact.scss';
-import { useIdentityData } from '../../../cv/hooks/useIdentityData';
+import { useIdentityData } from '../../hooks/useIdentityData';
 import { getUsername, socialLinks } from '../../constants/socialLinks';
 
 // Numéros supposés français : le 0 initial devient +33 pour que le lien fonctionne aussi depuis l'étranger.

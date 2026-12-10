@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { patchIdentity } from '../../../../../api/dashboardApi';
 import { isApiError } from '../../../../../api/privateApi';
-import { useIdentityData } from '../../../../cv/hooks/useIdentityData';
+import { useIdentityData } from '../../../../core/hooks/useIdentityData';
 import { useToast } from '../../../context/ToastContext';
 
 interface Props {

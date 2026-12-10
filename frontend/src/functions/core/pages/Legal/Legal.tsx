@@ -1,5 +1,5 @@
 import './Legal.scss';
-import { useIdentityData } from '../../../cv/hooks/useIdentityData';
+import { useIdentityData } from '../../hooks/useIdentityData';
 
 const SOURCE_CODE_URL = 'https://github.com/Roy-Jade/Roy-Jade';
 

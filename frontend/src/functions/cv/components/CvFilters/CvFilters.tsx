@@ -1,10 +1,8 @@
 import { useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { getFilters } from '../../../../api/cvApi';
 import { useDisclosure } from '../../../core/hooks/useDisclosure';
+import { useFiltersData } from '../../hooks/useFiltersData';
 import { matchesBreakpoint } from '../../../../utils/matchesBreakpoint';
 import './CvFilters.scss';
-import type { FiltersData } from '../../../../types/FiltersData';
 import type { SetURLSearchParams } from '../../../../types/SetURLSearchParams';
 
 interface Props {
@@ -17,11 +15,7 @@ export default function CvFilters({ searchParams, setSearchParams }: Props) {
     // Évalué avant le premier rendu (pas de rendu serveur) : aucun décalage de mise en page.
     const { isOpen, toggle } = useDisclosure({ initialOpen: () => matchesBreakpoint('md') });
 
-    const { data: filtersData, isLoading, isError } = useQuery<FiltersData>({
-        queryKey: ['filters'],
-        queryFn: getFilters,
-        staleTime: Infinity,
-    });
+    const { data: filtersData, isLoading, isError } = useFiltersData();
 
     useEffect(() => {
         if (!filtersData) return;

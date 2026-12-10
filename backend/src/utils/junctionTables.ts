@@ -5,5 +5,6 @@ export const junctionTable = [
     ["experience", "hardskill"], 
     ["formation", "domain"], 
     ["formation", "task"], 
-    ["formation", "hardskill"]
+    ["formation", "hardskill"],
+    ["project", "hardskill"]
 ]

@@ -1,12 +1,11 @@
 import { useCallback, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
 import type { CvFiltersParams, HiddenIdField } from '../../../../types/searchParams';
-import type { FiltersData } from '../../../../types/FiltersData';
-import { getIdentity, getFilters } from '../../../../api/cvApi';
 import { toggleId } from '../../../../utils/toggleId';
 import { clearIds } from '../../../../utils/clearIds';
 import { useAdminSession } from '../../../core/hooks/useAdminSession';
+import { useIdentityData } from '../../../core/hooks/useIdentityData';
+import { useFiltersData } from '../../hooks/useFiltersData';
 import type { DashboardCategory, EditingState } from '../../../admin/types/EditingState';
 import type { EditPreview } from '../../../admin/types/EditPreview';
 import DashboardMenu from '../../../admin/components/DashboardMenu/DashboardMenu';
@@ -27,17 +26,8 @@ export default function CV() {
 
     const { data: session } = useAdminSession();
 
-    const { data: identity, isLoading: identityLoading } = useQuery({
-        queryKey: ['identity'],
-        queryFn: getIdentity,
-        staleTime: 20 * 60 * 1000,
-    });
-
-    const { data: filtersData } = useQuery<FiltersData>({
-        queryKey: ['filters'],
-        queryFn: getFilters,
-        staleTime: Infinity,
-    });
+    const { data: identity, isLoading: identityLoading } = useIdentityData();
+    const { data: filtersData } = useFiltersData();
 
     const filters: CvFiltersParams = {
         context: searchParams.get('context') ?? '',

@@ -1,18 +1,13 @@
 import './Footer.scss';
 import { NavLink } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
-import { getIdentity } from '../../../../api/cvApi';
+import { useIdentityData } from '../../hooks/useIdentityData';
 import CtaLink from '../CtaLink/CtaLink';
 import { socialLinks } from '../../constants/socialLinks';
 
 export default function Footer() {
     // Information d'appoint : rien n'est affiché pendant le chargement ni en cas d'erreur
     // (visible dans l'onglet réseau de l'inspecteur si besoin).
-    const { data } = useQuery({
-        queryKey: ['identity'],
-        queryFn: getIdentity,
-        staleTime: 20 * 60 * 1000,
-    })
+    const { data } = useIdentityData();
 
     return (
         <footer className="site-footer">

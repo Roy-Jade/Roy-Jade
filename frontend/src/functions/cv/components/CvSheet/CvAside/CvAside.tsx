@@ -1,12 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { getAside } from '../../../../../api/cvApi';
-import type { Language } from '../../../../../types/Language';
-import type { Hobby } from '../../../../../types/Hobby';
 import type { HiddenIdField } from '../../../../../types/searchParams';
 import type { DashboardCategory, EditingState } from '../../../../admin/types/EditingState';
 import type { EditPreview } from '../../../../admin/types/EditPreview';
 import { isHidden } from '../../../../../utils/isHidden';
 import { useHardskillData } from '../../../hooks/useHardskillData';
+import { useAsideData } from '../../../hooks/useAsideData';
 import HoverAction from '../../../../core/components/HoverAction/HoverAction';
 import photo from '../../../../../assets/photo.jpg';
 import HardskillItem from './HardskillItem';
@@ -33,11 +30,7 @@ export default function CvAside({ level, categories, hiddenHardskillIds, toggleH
     const isAddingNew = (category: 'hardskill' | 'language' | 'hobby') =>
         editing?.category === category && editing.mode === 'add';
 
-    const { data: aside, isLoading: isAsideLoading, isError: isAsideError } = useQuery<{ language: Language[]; hobby: Hobby[] }>({
-        queryKey: ['aside'],
-        queryFn: getAside,
-        staleTime: 20 * 60 * 1000,
-    });
+    const { data: aside, isLoading: isAsideLoading, isError: isAsideError } = useAsideData();
     const { language = [], hobby = [] } = aside ?? {};
 
     const hardskillDraft = preview?.category === 'hardskill' ? preview.data : null;

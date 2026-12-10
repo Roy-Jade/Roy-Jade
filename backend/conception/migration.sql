@@ -113,6 +113,17 @@ CREATE TABLE formation_task (
     position     SMALLINT NOT NULL
 );
 
+CREATE TABLE project (
+    id          SERIAL PRIMARY KEY,
+    name        VARCHAR(50)  NOT NULL,
+    slug        VARCHAR(100) UNIQUE NOT NULL,
+    git_link    VARCHAR(255),
+    description TEXT         NOT NULL,
+    live_link   VARCHAR(255),
+    position    SMALLINT     NOT NULL,
+    CONSTRAINT description_length CHECK (char_length(description) <= 2000)
+);
+
 CREATE TABLE experience_domain (
     id            SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experience(id) ON DELETE CASCADE,
@@ -146,6 +157,13 @@ CREATE TABLE formation_hardskill (
     formation_id INTEGER NOT NULL REFERENCES formation(id) ON DELETE CASCADE,
     hardskill_id INTEGER NOT NULL REFERENCES hardskill(id) ON DELETE CASCADE,
     UNIQUE (formation_id, hardskill_id)
+);
+
+CREATE TABLE project_hardskill (
+    id           SERIAL PRIMARY KEY,
+    project_id   INTEGER NOT NULL REFERENCES project(id)   ON DELETE CASCADE,
+    hardskill_id INTEGER NOT NULL REFERENCES hardskill(id) ON DELETE CASCADE,
+    UNIQUE (project_id, hardskill_id)
 );
 
 COMMIT;

@@ -1,4 +1,4 @@
-const SLUG_TABLES = ["domain", "experience", "formation", "hardskill", "softskill", "language", "hobby"] as const;
+const SLUG_TABLES = ["domain", "experience", "formation", "hardskill", "softskill", "language", "hobby", "project"] as const;
 export type SlugTable = typeof SLUG_TABLES[number];
 
 interface Queryable {

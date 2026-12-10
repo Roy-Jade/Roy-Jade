@@ -1,15 +1,13 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getIdentity, getAside } from '../../../../api/cvApi';
+import { useQueryClient } from '@tanstack/react-query';
 import { patchHardskill, patchSoftskill, patchLanguage, patchHobby } from '../../../../api/dashboardApi';
 import { useExperienceData } from '../../../cv/hooks/useExperienceData';
 import { useFormationData } from '../../../cv/hooks/useFormationData';
 import { useHardskillData } from '../../../cv/hooks/useHardskillData';
 import { useSoftskillData } from '../../../cv/hooks/useSoftskillData';
+import { useAsideData } from '../../../cv/hooks/useAsideData';
+import { useIdentityData } from '../../../core/hooks/useIdentityData';
 import type { CvFiltersParams } from '../../../../types/searchParams';
 import type { FiltersData } from '../../../../types/FiltersData';
-import type { Identity } from '../../../../types/Identity';
-import type { Language } from '../../../../types/Language';
-import type { Hobby } from '../../../../types/Hobby';
 import type { DashboardCategory, EditingState } from '../../types/EditingState';
 import DashboardIdentity from '../Dashboard/DashboardIdentity/DashboardIdentity';
 import DashboardProfile from '../Dashboard/DashboardProfile/DashboardProfile';
@@ -48,16 +46,8 @@ const swapPosition = async <T extends { id: number; position: number }>(
 
 export default function DashboardMenu({ filters, filtersData, editing, onEdit, onAdd }: Props) {
     const queryClient = useQueryClient();
-    const { data: identity } = useQuery<Identity>({
-        queryKey: ['identity'],
-        queryFn: getIdentity,
-        staleTime: 20 * 60 * 1000,
-    });
-    const { data: aside } = useQuery<{ language: Language[]; hobby: Hobby[] }>({
-        queryKey: ['aside'],
-        queryFn: getAside,
-        staleTime: 20 * 60 * 1000,
-    });
+    const { data: identity } = useIdentityData();
+    const { data: aside } = useAsideData();
     const { data: experiences = [] } = useExperienceData(filters.experienceDomains);
     const { data: formations = [] } = useFormationData(filters.formationDomains);
     const { data: hardskills = [] } = useHardskillData(filters.hardskillLevel, filters.hardskillCategories);
