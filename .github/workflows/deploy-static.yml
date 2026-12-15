@@ -1,0 +1,77 @@
+name: Déploiement du site statique
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-static.yml'
+  workflow_dispatch:
+
+# Deux déploiements ne doivent jamais écrire en même temps sur le serveur.
+concurrency:
+  group: deploy-static
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      # Actions épinglées sur un commit : un tag peut être déplacé par l'auteur de l'action.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Installation de pnpm
+        run: npm install --global pnpm@12
+
+      - name: Installation des dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Build statique
+        run: pnpm build:static
+        env:
+          VITE_IDENTITY_FIRSTNAME: ${{ secrets.VITE_IDENTITY_FIRSTNAME }}
+          VITE_IDENTITY_LASTNAME: ${{ secrets.VITE_IDENTITY_LASTNAME }}
+          VITE_IDENTITY_TOWN: ${{ secrets.VITE_IDENTITY_TOWN }}
+          VITE_IDENTITY_TELEPHONE: ${{ secrets.VITE_IDENTITY_TELEPHONE }}
+          VITE_IDENTITY_EMAIL: ${{ secrets.VITE_IDENTITY_EMAIL }}
+          VITE_IDENTITY_SIRET: ${{ secrets.VITE_IDENTITY_SIRET }}
+          VITE_IDENTITY_DOMICILIATION: ${{ secrets.VITE_IDENTITY_DOMICILIATION }}
+          VITE_IDENTITY_GITHUB_LINK: ${{ secrets.VITE_IDENTITY_GITHUB_LINK }}
+          VITE_IDENTITY_GITLAB_LINK: ${{ secrets.VITE_IDENTITY_GITLAB_LINK }}
+          VITE_IDENTITY_LINKEDIN_LINK: ${{ secrets.VITE_IDENTITY_LINKEDIN_LINK }}
+
+      - name: Installation de lftp
+        run: sudo apt-get update && sudo apt-get install --yes lftp
+
+      # Sans empreinte connue, ssh refuse la connexion : on ne parle qu'au vrai serveur OVH.
+      - name: Empreinte du serveur SFTP
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+        env:
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+
+      # --delete retire du serveur ce qui n'existe plus dans dist/ (anciens fichiers hachés de Vite).
+      - name: Envoi sur l'hébergement
+        run: >
+          lftp
+          -e "set cmd:fail-exit yes; set net:max-retries 2; set net:timeout 20;
+          mirror --reverse --delete --verbose dist/ www/; bye"
+          -u "$SFTP_USER" --env-password "sftp://$SFTP_HOST"
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}

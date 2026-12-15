@@ -3,11 +3,11 @@ import { useIdentityData } from '../../hooks/useIdentityData';
 
 const SOURCE_CODE_URL = 'https://github.com/Roy-Jade/Roy-Jade';
 
-// TODO : téléphone à vérifier sur une source officielle OVHcloud avant publication.
+// Téléphone absent des mentions légales d'OVHcloud : repris du contact registrar d'OVH dans le WHOIS d'ovh.com.
 const HOST = {
     name: 'OVH SAS',
     address: '2 rue Kellermann, 59100 Roubaix, France',
-    telephone: 'Téléphone à définir',
+    telephone: '+33 9 72 10 10 07',
 };
 
 export default function Legal() {
