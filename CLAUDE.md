@@ -23,6 +23,7 @@ Site vitrine personnel avec deux fonctionnalités principales :
 ```
 Roy-Jade/
 ├── docker-compose.yml
+├── .github/workflows/      # deploy-static.yml (build statique + envoi SFTP sur OVH)
 ├── backend/
 │   ├── API.md                  # Documentation des endpoints
 │   ├── conception/
@@ -45,12 +46,13 @@ Roy-Jade/
 └── frontend/
     └── src/
         ├── api/                # Fonctions fetch (cvApi, dashboardApi, privateApi)
+        ├── config/             # env.ts (apiUrl, isStaticSite), staticIdentity.ts (identité du mode statique)
         ├── styles/             # tokens.scss (design), _breakpoints.scss, global.scss, forms.scss
         ├── types/              # Types partagés
         ├── utils/              # matchesBreakpoint, toDateTimeAttr
         └── functions/
             ├── core/           # Header, Footer, Logo, CtaLink, HoverAction, Tag ; hooks/useDisclosure, useIdentityData ;
-            │                   # constants/socialLinks ; pages Home, Contact, NotFound (molécule SVG), Legal
+            │                   # constants/socialLinks ; pages Home, Contact, NotFound (molécule SVG), Legal, ComingSoon
             ├── cv/             # Éditeur de CV — CvFilters, CvHiddenPanel, CvSheet et ses sous-composants ;
             │                   # hooks/useSmallTargetFlag
             ├── admin/          # Login, Dashboard et ses 9 sections, EditOverlay/EditShell, ToastStack
@@ -125,7 +127,8 @@ Fichiers de référence détaillés dans `docs/`, à lire uniquement quand le su
 - [docs/refactor-tagline-fit.md](docs/refactor-tagline-fit.md) — réduction automatique de la police du titre du CV selon sa longueur (estimation par nombre de caractères + `cqi`, une seule ligne, centrage vertical), options pur CSS étudiées et écartées. Terminé.
 - [docs/refactor-site-design.md](docs/refactor-site-design.md) — refonte design du site (thème sombre vert + orange, tokens dans `styles/`, feuille CV protégée des styles globaux, pièges de spécificité, logique tactile des boutons du CV, pages 404 avec molécule SVG et Contact), bugs connus restants. Terminé.
 - [docs/brand-guidelines.md](docs/brand-guidelines.md) — charte graphique (logo et son SVG, couleurs et contrastes, typographie, motifs, mouvement) destinée aux IA de maquette ; règles marquées validées ou à l'état de proposition, applications carte de visite et LinkedIn. Vivant.
-- [docs/refactor-legal-page.md](docs/refactor-legal-page.md) — page mentions légales, champs SIRET/domiciliation (« les deux ou aucun ») dans `identity`, licence AGPL-3.0-only. En cours : hébergeur à renseigner.
+- [docs/refactor-legal-page.md](docs/refactor-legal-page.md) — page mentions légales, champs SIRET/domiciliation (« les deux ou aucun ») dans `identity`, licence AGPL-3.0-only. Hébergeur (OVH) renseigné ; reste la durée de conservation des logs.
+- [docs/refactor-static-build.md](docs/refactor-static-build.md) — vitrine statique déployable seule : mode de build `VITE_SITE_MODE` avec contrat par mode dans `vite.config.ts`, identité injectée par la CI, routes `isBackendRequired` → « Bientôt disponible », déploiement OVH par GitHub Actions en SFTP. Terminé, en ligne sur gregoire-portier.fr.
 
 **Convention :** tout nouveau fichier ajouté dans `docs/` doit avoir sa ligne ajoutée ici (chemin + résumé d'une phrase).
 

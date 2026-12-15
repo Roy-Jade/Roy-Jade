@@ -1,10 +1,10 @@
 # Page mentions légales
 
-**Statut : en cours — il reste l'hébergeur à renseigner.**
+**Statut : terminé, sauf la durée de conservation des logs.** Hébergeur renseigné lors du chantier vitrine statique (voir `docs/refactor-static-build.md`).
 
 ## Reste à faire
 
-- **Hébergeur** (mention obligatoire LCEN) : non choisi. Une fois connu, remplacer la constante `HOST` (nom, adresse, téléphone) en haut de `frontend/src/functions/core/pages/Legal/Legal.tsx`, marquée d'un `TODO`. Les valeurs provisoires « à définir » sont volontairement visibles sur la page.
+- ~~**Hébergeur** (mention obligatoire LCEN)~~ : fait. Constante `HOST` de `Legal.tsx` = OVH SAS (hébergement gratuit lié au domaine). Le téléphone vient du WHOIS d'`ovh.com`, absent des mentions légales OVHcloud.
 - **Durée de conservation des logs** : à ajouter dans la rubrique « Données personnelles » si l'hébergeur (ou le reverse proxy) la précise.
 - Critères de choix de l'hébergeur discutés : budget faible, pas de machine allumée 24 h/24, peu de maintenance, hébergement en France apprécié, Docker abandonnable. Piste principale : alwaysdata (frontend, Node et PostgreSQL chez un même hébergeur, donc même domaine). Vérifier que l'offre gratuite inclut PostgreSQL.
 - **Piège à garder en tête au déploiement** : si frontend et API sont sur deux domaines différents, le cookie de session admin devient un cookie tiers, bloqué par défaut sous Safari. Garder une racine de domaine commune ou passer par un proxy.
