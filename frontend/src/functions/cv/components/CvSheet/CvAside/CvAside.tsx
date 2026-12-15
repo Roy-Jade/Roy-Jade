@@ -5,11 +5,16 @@ import { isHidden } from '../../../../../utils/isHidden';
 import { useHardskillData } from '../../../hooks/useHardskillData';
 import { useAsideData } from '../../../hooks/useAsideData';
 import HoverAction from '../../../../core/components/HoverAction/HoverAction';
-import photo from '../../../../../assets/photo.jpg';
 import HardskillItem from './HardskillItem';
 import LanguageItem from './LanguageItem';
 import HobbyItem from './HobbyItem';
 // import './CvAside.scss';
+
+// Photo volontairement hors de Git : un glob plutôt qu'un import, pour que son absence (en CI notamment)
+// ne fasse pas échouer le build. Sans le fichier, l'objet est vide et la photo n'est pas affichée.
+const [photo]: (string | undefined)[] = Object.values(
+    import.meta.glob<string>('../../../../../assets/photo.jpg', { eager: true, import: 'default', query: '?url' }),
+);
 
 interface Props {
     level: string;
@@ -39,7 +44,7 @@ export default function CvAside({ level, categories, hiddenHardskillIds, toggleH
 
     return (
         <aside className="cv-aside cv-selectable">
-            <img src={photo} alt="Photo de profil" className="cv-aside__photo" />
+            {photo && <img src={photo} alt="Photo de profil" className="cv-aside__photo" />}
 
             {(isLoading || isAsideLoading) && <p>…</p>}
             {(isError || isAsideError) && <p>Erreur</p>}
