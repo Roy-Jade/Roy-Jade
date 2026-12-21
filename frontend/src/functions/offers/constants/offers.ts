@@ -35,6 +35,7 @@ export const offers: Offer[] = [
             {
                 name: 'Page supplémentaire',
                 price: '200\u00a0€ par page',
+                detailedDescription: 'Au-delà de cinq pages, il est possible d’en ajouter d’autres.',
             },
             {
                 name: 'Site modulable',
@@ -51,7 +52,6 @@ export const offers: Offer[] = [
             {
                 name: 'Multilingue',
                 price: '200\u00a0€ pour la première langue ajoutée, 100\u00a0€ pour chaque langue suivante',
-                clientDescription: 'Votre site disponible en plusieurs langues.',
                 detailedDescription: 'Site disponible en plusieurs langues, textes traduits fournis par le client.',
             },
             {
@@ -117,7 +117,7 @@ export const offers: Offer[] = [
             {
                 title: 'À fournir par le client',
                 paragraphs: [
-                    'Les contenus sont à envoyer dans le mois qui suit l’acompte. Au-delà, sauf entente préalable, la prestation peut être annulée et l’acompte gardé.',
+                    'Les contenus sont à envoyer dans le mois qui suit l’acompte. Au-delà, sauf entente préalable, les conséquences sont celles prévues par les conditions générales de vente.',
                 ],
                 items: [
                     'Un interlocuteur unique pour les échanges.',
@@ -143,7 +143,7 @@ export const offers: Offer[] = [
                 items: [
                     'L’offre comprend trois à cinq pages, en plus des pages légales obligatoires.',
                     'Une fois le résultat présenté, le client a deux semaines pour faire part de ses retours avant que la validation soit automatique.',
-                    'Le client dispose de trois passes au maximum, chacune comprenant une liste groupée de retours et corrections. Au-delà, chaque modification supplémentaire est facturée.',
+                    'Le client dispose de trois passes au maximum, chacune comprenant une liste groupée de retours et corrections. Au-delà, chaque modification supplémentaire est facturée sur devis, selon les conditions générales de vente.',
                     'Tout écart avec le périmètre constaté dans les trois mois après la livraison est corrigé, sauf si le code a été modifié par un tiers ou si le problème est externe au code (maintenance, mise à jour, problème fournisseur…).',
                 ],
             },
@@ -154,6 +154,7 @@ export const offers: Offer[] = [
                     'Délai supplémentaire : une semaine après chaque passe de retours, ou en cas de correction suite à un écart.',
                     'Acompte de 30\u00a0% du prix total, options incluses.',
                     'Solde dû avant la mise en ligne et le transfert de propriété du code.',
+                    'Évolution depuis l’offre « Prototype IA » dans les deux ans suivant sa livraison : prix de base réduit de 150\u00a0€, soit à partir de 850\u00a0€.',
                 ],
             },
         ],
@@ -163,6 +164,49 @@ export const offers: Offer[] = [
         title: 'Prototype IA',
         summary: 'Une première présence en ligne à moindre coût, générée par IA à partir de vos contenus et mise en ligne par mes soins. Le référencement, l’affichage sur mobile et l’accessibilité ne sont pas garantis.',
         price: '350\u00a0€',
+        clientSheet: [
+            {
+                title: 'Un site vitrine rapide pour lancer votre entreprise',
+                paragraphs: [
+                    'Vous avez besoin de rassurer vos clients sur votre entreprise à moindre coût ? Vous voulez un site qui vous appartienne entièrement ?',
+                    'Imaginez : un site qui présente votre entreprise, vos offres, vos réalisations à vos clients, lancé rapidement grâce à l’IA.',
+                ],
+            },
+            {
+                title: 'Ce que vous obtenez',
+                items: [
+                    'Un site à votre image, avec vos contenus',
+                    'Trois à cinq pages, plus les mentions légales',
+                    'Une mise en ligne sur votre nom de domaine personnel',
+                    'Une heure de formation pour prendre en main votre site, si besoin',
+                ],
+            },
+            {
+                title: 'Un site qui vous appartient',
+                paragraphs: [
+                    'Vous avez pleine possession de votre site et de ses fichiers. Vous voulez changer de prestataire ou d’hébergeur ? Rien ne vous en empêche. Je n’interviens à nouveau sur votre site que si vous le demandez.',
+                ],
+            },
+            {
+                title: 'Comment ça se passe',
+                paragraphs: [
+                    'Après un entretien pour affiner votre besoin, vous amenez votre contenu, votre identité visuelle et vos informations légales, et je me charge du reste. Je vous accompagne si besoin pour le choix du nom de domaine et de l’hébergeur, et vous avez une série de retours possible sur le résultat.',
+                    'Une fois vos contenus réceptionnés, votre site est prêt à être mis en ligne en un à cinq jours maximum.',
+                ],
+            },
+            {
+                title: 'Côté budget',
+                paragraphs: [
+                    'La TVA n’est pas applicable. Le nom de domaine est à votre charge, ainsi que l’hébergement si vous en choisissez un payant. Par défaut, je conseille de les prendre chez OVH, une solution fiable et française : un nom de domaine classique coûte une dizaine d’euros par an, et l’hébergement est généralement gratuit pour un site vitrine.',
+                ],
+            },
+            {
+                title: 'Et ensuite ?',
+                paragraphs: [
+                    'Une fois votre activité lancée, vous pouvez passer dans les deux ans à l’offre « Site vitrine », avec référencement web, accessibilité et affichage mobile garantis, et une réduction de 150\u00a0€ sur son prix de base.',
+                ],
+            },
+        ],
     },
     {
         slug: 'outil-metier',
