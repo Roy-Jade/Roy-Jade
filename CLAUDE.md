@@ -56,6 +56,7 @@ Roy-Jade/
             ├── cv/             # Éditeur de CV — CvFilters, CvHiddenPanel, CvSheet et ses sous-composants ;
             │                   # hooks/useSmallTargetFlag
             ├── admin/          # Login, Dashboard et ses 9 sections, EditOverlay/EditShell, ToastStack
+            ├── offers/         # Page Offres : constants/offers.ts (données des offres), OfferSheet, OfferOptions
             └── portfolio/
 ```
 
@@ -129,6 +130,7 @@ Fichiers de référence détaillés dans `docs/`, à lire uniquement quand le su
 - [docs/brand-guidelines.md](docs/brand-guidelines.md) — charte graphique (logo et son SVG, couleurs et contrastes, typographie, motifs, mouvement) destinée aux IA de maquette ; règles marquées validées ou à l'état de proposition, applications carte de visite et LinkedIn. Vivant.
 - [docs/refactor-legal-page.md](docs/refactor-legal-page.md) — page mentions légales, champs SIRET/domiciliation (« les deux ou aucun ») dans `identity`, licence AGPL-3.0-only. Hébergeur (OVH) renseigné ; reste la durée de conservation des logs.
 - [docs/refactor-static-build.md](docs/refactor-static-build.md) — vitrine statique déployable seule : mode de build `VITE_SITE_MODE` avec contrat par mode dans `vite.config.ts`, identité injectée par la CI, routes `isBackendRequired` → « Bientôt disponible », déploiement OVH par GitHub Actions en SFTP. Terminé, en ligne sur gregoire-portier.fr.
+- [docs/refactor-offers.md](docs/refactor-offers.md) — page Offres pilotée par les données (`offers.ts`, onglets en URL `/offres/:slug[/details]`, fiches client/détaillée, options écrites une fois) et accueil recentré sur les clients non techniciens avec un CTA vers les offres. Terminé ; visuel dynamique des options et CGV restent ouverts.
 
 **Convention :** tout nouveau fichier ajouté dans `docs/` doit avoir sa ligne ajoutée ici (chemin + résumé d'une phrase).
 
