@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import CgvLink from '../../core/components/CgvLink/CgvLink';
+import { frenchTypography } from '../../../utils/frenchTypography';
 
 export type SheetKind = 'client' | 'detailed';
 
@@ -29,8 +30,8 @@ export interface Offer {
     detailedSheet?: SheetSection[];
 }
 
-// L'ordre du tableau est celui de la navigation ; la première offre est celle affichée par défaut.
-export const offers: Offer[] = [
+// Textes saisis avec des espaces ordinaires : la typographie est appliquée une seule fois à l'export (en bas du fichier).
+const rawOffers: Offer[] = [
     {
         slug: 'site-vitrine',
         title: 'Site vitrine',
@@ -224,3 +225,41 @@ export const offers: Offer[] = [
         summary: 'Un contrat de suivi pour garder votre site ou votre outil à jour et en état de marche après sa livraison.',
     },
 ];
+
+// Les fragments JSX (paragraphes contenant <CgvLink/>…) ne sont pas des chaînes : ils passent tels quels,
+// leur typographie est à soigner à la main.
+function typesetNode(node: ReactNode): ReactNode {
+    return typeof node === 'string' ? frenchTypography(node) : node;
+}
+
+function typesetSection({ title, paragraphs, items }: SheetSection): SheetSection {
+    return {
+        title: title && frenchTypography(title),
+        paragraphs: paragraphs?.map(typesetNode),
+        items: items?.map(typesetNode),
+    };
+}
+
+function typesetOption({ name, price, clientDescription, detailedDescription }: OfferOption): OfferOption {
+    return {
+        name: frenchTypography(name),
+        price: frenchTypography(price),
+        clientDescription: clientDescription && frenchTypography(clientDescription),
+        detailedDescription: detailedDescription && frenchTypography(detailedDescription),
+    };
+}
+
+function typesetOffer(offer: Offer): Offer {
+    return {
+        ...offer,
+        title: frenchTypography(offer.title),
+        summary: frenchTypography(offer.summary),
+        price: offer.price && frenchTypography(offer.price),
+        options: offer.options?.map(typesetOption),
+        clientSheet: offer.clientSheet?.map(typesetSection),
+        detailedSheet: offer.detailedSheet?.map(typesetSection),
+    };
+}
+
+// L'ordre du tableau est celui de la navigation ; la première offre est celle affichée par défaut.
+export const offers: Offer[] = rawOffers.map(typesetOffer);

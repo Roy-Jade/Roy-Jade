@@ -5,6 +5,7 @@ import NotFound from '../../../core/pages/NotFound/NotFound';
 import OfferOptions from '../../components/OfferOptions/OfferOptions';
 import OfferSheet from '../../components/OfferSheet/OfferSheet';
 import { offers, type SheetKind } from '../../constants/offers';
+import { frenchTypography } from '../../../../utils/frenchTypography';
 import { keepScrollState } from '../../../core/hooks/useScrollToTopOnNavigate';
 
 interface OffersProps {
@@ -30,7 +31,7 @@ export default function Offers({ sheetKind }: OffersProps) {
     const sheet = sheetKind === 'client' ? clientSheet : detailedSheet;
 
     return (<>
-        <title>{sheetKind === 'client' ? title : `${title} : fiche détaillée`}</title>
+        <title>{sheetKind === 'client' ? title : frenchTypography(`${title} : fiche détaillée`)}</title>
         <meta name="description" content={summary} />
 
         <div className="offers">
@@ -65,7 +66,7 @@ export default function Offers({ sheetKind }: OffersProps) {
                 {options && <OfferOptions options={options} sheetKind={sheetKind} />}
 
                 <footer className="offers__contact">
-                    <p>Une question, un devis ?</p>
+                    <p>{frenchTypography('Une question, un devis ?')}</p>
                     <CtaLink to="/contact">Contactez-moi</CtaLink>
                 </footer>
             </article>
