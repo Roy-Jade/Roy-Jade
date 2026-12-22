@@ -1,9 +1,13 @@
+import type { ReactNode } from 'react';
+import CgvLink from '../../core/components/CgvLink/CgvLink';
+
 export type SheetKind = 'client' | 'detailed';
 
 export interface SheetSection {
     title?: string;
-    paragraphs?: string[];
-    items?: string[];
+    // ReactNode et non string : un paragraphe peut contenir un lien (<CgvLink/>…) écrit en JSX.
+    paragraphs?: ReactNode[];
+    items?: ReactNode[];
 }
 
 export interface OfferOption {
@@ -16,6 +20,7 @@ export interface OfferOption {
 export interface Offer {
     slug: string;
     title: string;
+    // Texte seul : il sert aussi de meta description, qui n'accepte pas de JSX.
     summary: string;
     price?: string;
     // Écrites une seule fois et affichées par les deux fiches : leurs noms et leurs prix ne peuvent pas diverger.
@@ -117,7 +122,7 @@ export const offers: Offer[] = [
             {
                 title: 'À fournir par le client',
                 paragraphs: [
-                    'Les contenus sont à envoyer dans le mois qui suit l’acompte. Au-delà, sauf entente préalable, les conséquences sont celles prévues par les conditions générales de vente.',
+                    <>Les contenus sont à envoyer dans le mois qui suit l’acompte. Au-delà, sauf entente préalable, les conséquences sont celles prévues par les <CgvLink/>.</>,
                 ],
                 items: [
                     'Un interlocuteur unique pour les échanges.',
@@ -143,7 +148,7 @@ export const offers: Offer[] = [
                 items: [
                     'L’offre comprend trois à cinq pages, en plus des pages légales obligatoires.',
                     'Une fois le résultat présenté, le client a deux semaines pour faire part de ses retours avant que la validation soit automatique.',
-                    'Le client dispose de trois passes au maximum, chacune comprenant une liste groupée de retours et corrections. Au-delà, chaque modification supplémentaire est facturée sur devis, selon les conditions générales de vente.',
+                    <>Le client dispose de trois passes au maximum, chacune comprenant une liste groupée de retours et corrections. Au-delà, chaque modification supplémentaire est facturée sur devis, selon les <CgvLink/>.</>,
                     'Tout écart avec le périmètre constaté dans les trois mois après la livraison est corrigé, sauf si le code a été modifié par un tiers ou si le problème est externe au code (maintenance, mise à jour, problème fournisseur…).',
                 ],
             },
