@@ -12,6 +12,7 @@ import CV from './functions/cv/pages/CV/CV';
 import Offers from './functions/offers/pages/Offers/Offers';
 import Login from './functions/admin/pages/Login/Login';
 import { useTrackLastVisitedPath } from './functions/core/hooks/useTrackLastVisitedPath';
+import { useScrollToTopOnNavigate } from './functions/core/hooks/useScrollToTopOnNavigate';
 import { isStaticSite } from './config/env';
 
 // Chargée à la demande : react-markdown ne sert qu'à cette page, l'accueil n'a pas à en télécharger le poids.
@@ -39,6 +40,7 @@ const routes: AppRoute[] = [
 
 export default function App() {
     useTrackLastVisitedPath();
+    useScrollToTopOnNavigate();
 
     return (
         <>

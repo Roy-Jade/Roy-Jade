@@ -5,6 +5,7 @@ import NotFound from '../../../core/pages/NotFound/NotFound';
 import OfferOptions from '../../components/OfferOptions/OfferOptions';
 import OfferSheet from '../../components/OfferSheet/OfferSheet';
 import { offers, type SheetKind } from '../../constants/offers';
+import { keepScrollState } from '../../../core/hooks/useScrollToTopOnNavigate';
 
 interface OffersProps {
     sheetKind: SheetKind;
@@ -38,7 +39,7 @@ export default function Offers({ sheetKind }: OffersProps) {
                     {offers.map(({ slug, title }) => (
                         <li key={slug}>
                             {/* "true" et non "page" : le lien reste actif sur /details, qui est une autre page. */}
-                            <NavLink to={`/offres/${slug}`} aria-current="true" className="offers__nav-link">{title}</NavLink>
+                            <NavLink to={`/offres/${slug}`} aria-current="true" state={keepScrollState} className="offers__nav-link">{title}</NavLink>
                         </li>
                     ))}
                 </ul>
@@ -54,8 +55,8 @@ export default function Offers({ sheetKind }: OffersProps) {
                 {clientSheet && detailedSheet && (
                     <nav className="offers__sheet-nav" aria-label={`Fiches de l'offre ${title}`}>
                         <ul className="offers__sheet-nav-list">
-                            <li><NavLink to={clientPath} end className="offers__sheet-link">Fiche client</NavLink></li>
-                            <li><NavLink to={detailedPath} className="offers__sheet-link">Fiche détaillée</NavLink></li>
+                            <li><NavLink to={clientPath} end state={keepScrollState} className="offers__sheet-link">Fiche client</NavLink></li>
+                            <li><NavLink to={detailedPath} state={keepScrollState} className="offers__sheet-link">Fiche détaillée</NavLink></li>
                         </ul>
                     </nav>
                 )}
