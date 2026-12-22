@@ -1,0 +1,78 @@
+@use "breakpoints" as *;
+
+// Le contenu vient du Markdown, qui ne porte pas de classes : les éléments sont ciblés par leur balise,
+// sous .cgv pour ne rien laisser fuir vers le reste du site.
+.cgv {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--reading-max);
+    margin-inline: auto;
+    padding: var(--space-12) var(--gutter);
+    line-height: var(--leading-normal);
+
+    @include up(md) {
+        padding-block: var(--space-16);
+    }
+
+    h1 {
+        margin-bottom: var(--space-4);
+        font-size: var(--text-display);
+        font-weight: var(--weight-bold);
+        line-height: var(--leading-tight);
+        letter-spacing: -0.015em;
+    }
+
+    // Marge au-dessus des articles : le gap seul ne distinguerait pas un nouvel article d'un nouveau paragraphe.
+    h2 {
+        margin-top: var(--space-8);
+        font-size: var(--text-xl);
+        font-weight: var(--weight-semibold);
+        line-height: var(--leading-tight);
+        color: var(--color-accent);
+    }
+
+    h3 {
+        margin-top: var(--space-4);
+        font-size: var(--text-lg);
+        font-weight: var(--weight-semibold);
+    }
+
+    strong {
+        font-weight: var(--weight-semibold);
+        color: var(--color-text);
+    }
+
+    // Puces natives rétablies (le reset les retire) : sans list-style, Safari/VoiceOver n'annonce plus la liste.
+    ul,
+    ol {
+        display: grid;
+        gap: var(--space-2);
+        padding-left: var(--space-6);
+    }
+
+    ul {
+        list-style: square;
+    }
+
+    ol {
+        list-style: decimal;
+    }
+
+    li::marker {
+        color: var(--color-accent);
+    }
+}
+
+.cgv__link {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-fast), text-decoration-color var(--duration-fast);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-accent);
+        text-decoration-color: currentColor;
+    }
+}

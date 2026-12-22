@@ -16,6 +16,7 @@ export default function Footer() {
                 <nav className="site-footer__nav" aria-label="Liens utiles">
                     <ul>
                         <li><NavLink to="/legal" className="site-footer__link">Mentions légales</NavLink></li>
+                        <li><NavLink to="/cgv" className="site-footer__link">CGV</NavLink></li>
                         <li className="site-footer__contact-link"><NavLink to="/contact" className="site-footer__link">Me contacter</NavLink></li>
                     </ul>
                 </nav>
