@@ -112,6 +112,10 @@ Les scripts SQL dans `backend/conception/` sont exécutés automatiquement au d�
 
 Comme pour le CV (styles `@media print` dans `functions/cv/`), permettre d'imprimer ou d'enregistrer en PDF une offre (fiche client ou détaillée, avec ses options) et les CGV, pour un client ou un apporteur d'affaires. Demandé par l'utilisateur, à faire **après** le chantier offres/CGV en cours. Voir `docs/refactor-offers.md`.
 
+### Fiches d'offre en Markdown (option A)
+
+Passer le texte des fiches d'offre en fichiers `.md` collés dans le repo (comme les CGV), les données des offres restant en TypeScript. Validé par l'utilisateur, gardé pour plus tard. Plan et option B écartée : voir `docs/refactor-offers.md`, section « Reste ouvert ».
+
 ### Tri/recherche sur la liste de gestion des hardskills (dashboard classique)
 
 **Fichier concerné :** `frontend/src/functions/admin/components/Dashboard/DashboardHardskill/DashboardHardskill.tsx`.
