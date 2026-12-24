@@ -49,13 +49,15 @@ Roy-Jade/
         ├── config/             # env.ts (apiUrl, isStaticSite), staticIdentity.ts (identité du mode statique)
         ├── styles/             # tokens.scss (design), _breakpoints.scss, global.scss, forms.scss
         ├── types/              # Types partagés
-        ├── utils/              # matchesBreakpoint, toDateTimeAttr
+        ├── utils/              # matchesBreakpoint, toDateTimeAttr, frenchTypography
         └── functions/
-            ├── core/           # Header, Footer, Logo, CtaLink, HoverAction, Tag ; hooks/useDisclosure, useIdentityData ;
-            │                   # constants/socialLinks ; pages Home, Contact, NotFound (molécule SVG), Legal, ComingSoon
+            ├── core/           # Header, Footer, Logo, CtaLink, CgvLink, HoverAction, Tag ; hooks/useDisclosure, useIdentityData,
+            │                   # useScrollToTopOnNavigate ; constants/socialLinks ;
+            │                   # pages Home, Contact, NotFound (molécule SVG), Legal, Cgv (Markdown), ComingSoon
             ├── cv/             # Éditeur de CV — CvFilters, CvHiddenPanel, CvSheet et ses sous-composants ;
             │                   # hooks/useSmallTargetFlag
             ├── admin/          # Login, Dashboard et ses 9 sections, EditOverlay/EditShell, ToastStack
+            ├── offers/         # Page Offres : constants/offers.tsx (données des offres), OfferSheet, OfferOptions
             └── portfolio/
 ```
 
@@ -106,6 +108,14 @@ Les scripts SQL dans `backend/conception/` sont exécutés automatiquement au d�
 
 ## Refactors futurs identifiés (non planifiés)
 
+### Impression / export PDF des offres et des CGV
+
+Comme pour le CV (styles `@media print` dans `functions/cv/`), permettre d'imprimer ou d'enregistrer en PDF une offre (fiche client ou détaillée, avec ses options) et les CGV, pour un client ou un apporteur d'affaires. Demandé par l'utilisateur, à faire **après** le chantier offres/CGV en cours. Voir `docs/refactor-offers.md`.
+
+### Fiches d'offre en Markdown (option A)
+
+Passer le texte des fiches d'offre en fichiers `.md` collés dans le repo (comme les CGV), les données des offres restant en TypeScript. Validé par l'utilisateur, gardé pour plus tard. Plan et option B écartée : voir `docs/refactor-offers.md`, section « Reste ouvert ».
+
 ### Tri/recherche sur la liste de gestion des hardskills (dashboard classique)
 
 **Fichier concerné :** `frontend/src/functions/admin/components/Dashboard/DashboardHardskill/DashboardHardskill.tsx`.
@@ -129,6 +139,7 @@ Fichiers de référence détaillés dans `docs/`, à lire uniquement quand le su
 - [docs/brand-guidelines.md](docs/brand-guidelines.md) — charte graphique (logo et son SVG, couleurs et contrastes, typographie, motifs, mouvement) destinée aux IA de maquette ; règles marquées validées ou à l'état de proposition, applications carte de visite et LinkedIn. Vivant.
 - [docs/refactor-legal-page.md](docs/refactor-legal-page.md) — page mentions légales, champs SIRET/domiciliation (« les deux ou aucun ») dans `identity`, licence AGPL-3.0-only. Hébergeur (OVH) renseigné ; reste la durée de conservation des logs.
 - [docs/refactor-static-build.md](docs/refactor-static-build.md) — vitrine statique déployable seule : mode de build `VITE_SITE_MODE` avec contrat par mode dans `vite.config.ts`, identité injectée par la CI, routes `isBackendRequired` → « Bientôt disponible », déploiement OVH par GitHub Actions en SFTP. Terminé, en ligne sur gregoire-portier.fr.
+- [docs/refactor-offers.md](docs/refactor-offers.md) — pages Offres (données dans `offers.tsx`, onglets en URL `/offres/:slug[/details]`, fiches client/détaillée, options écrites une fois) et CGV (Markdown via `react-markdown`, chargée à la demande, `CgvLink`), accueil recentré sur les clients non techniciens, retour en haut de page à la navigation (`useScrollToTopOnNavigate`, `keepScrollState`), typographie française (`frenchTypography`). Terminé ; visuel des options, textes restants et vérification juridique des CGV ouverts.
 
 **Convention :** tout nouveau fichier ajouté dans `docs/` doit avoir sa ligne ajoutée ici (chemin + résumé d'une phrase).
 

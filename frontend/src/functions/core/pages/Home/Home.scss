@@ -56,6 +56,19 @@
     color: var(--color-text-muted);
 }
 
+// Le bouton Contact du header est masqué sur mobile : celui-ci reste le seul accès direct depuis l'accueil.
+.home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.home-hero__signature {
+    max-width: var(--reading-max);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
 // Le symbole a une symétrie centrale : un demi-tour le ramène exactement à son image de départ.
 // Rotation au chargement (animation) et au survol (transition sur `rotate`, qui s'ajoute à `transform`).
 .home-hero__mark {

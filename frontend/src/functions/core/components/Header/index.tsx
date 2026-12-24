@@ -31,6 +31,7 @@ export default function Header() {
                 <nav className="site-header__nav" aria-label="Navigation principale">
                     <ul>
                         <li><NavLink to="/" className="site-header__link">Accueil</NavLink></li>
+                        <li><NavLink to="/offres" className="site-header__link">Offres</NavLink></li>
                         <li><NavLink to="/cv" className="site-header__link">CV</NavLink></li>
                         <li><NavLink to="/portfolio" className="site-header__link">Portfolio</NavLink></li>
                     </ul>
