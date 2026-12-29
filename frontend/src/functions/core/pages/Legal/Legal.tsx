@@ -128,6 +128,9 @@ export default function Legal() {
                     à {fullName ?? 'son éditeur'}, sauf mention contraire. Toute reproduction sans autorisation est interdite.
                 </p>
                 <p>
+                    Logo conçu par Guillaume HAMBOURGER, utilisé avec son autorisation.
+                </p>
+                <p>
                     Le code source du site est publié sous licence{' '}
                     <a className="legal__link" href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>
                     {' '}et disponible sur <a className="legal__link" href={SOURCE_CODE_URL}>GitHub</a>.
